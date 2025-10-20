@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lữ Huyền Hòa - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ==== NỀN ==== */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1ff);
+      background-size: 400% 400%;
+      animation: gradientFlow 12s ease infinite;
+      color: #2c2c2c;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==== KHUNG TỔNG ==== */
+    .portfolio-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      max-width: 1200px;
+      margin: 70px auto;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(255, 150, 120, 0.25);
+      animation: fadeIn 1.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==== CỘT TRÁI ==== */
+    .left-panel {
+      position: relative;
+      background: linear-gradient(180deg, #ff9a9e, #fad0c4, #ffd1ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 30px;
+      color: white;
+      text-align: center;
+      animation: floatUp 3s ease-in-out infinite alternate;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-12px); }
+    }
+    .left-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.15);
+    }
+    .left-panel img {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+      z-index: 2;
+      transition: 0.8s ease;
+      transform-style: preserve-3d;
+    }
+    .left-panel img:hover {
+      transform: rotateY(15deg) scale(1.08);
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.6);
+    }
+    .left-panel h1 {
+      margin-top: 25px;
+      font-size: 1.9rem;
+      font-weight: 600;
+      z-index: 2;
+      letter-spacing: 1px;
+    }
+    .left-panel p {
+      z-index: 2;
+      font-weight: 400;
+      opacity: 0.95;
+    }
+
+    /* ==== MẠNG XÃ HỘI ==== */
+    .socials {
+      z-index: 2;
+      margin-top: 20px;
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+    }
+    .socials a {
+      color: white;
+      font-size: 1.5rem;
+      transition: 0.3s;
+    }
+    .socials a:hover {
+      color: #ffe2e2;
+      transform: scale(1.2);
+    }
+
+    /* ==== CỘT PHẢI ==== */
+    .right-panel {
+      padding: 60px 70px;
+    }
+    .section-title {
+      color: #ff758c;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-left: 5px solid #ff758c;
+      padding-left: 10px;
+      font-weight: 600;
+    }
+    .right-panel p {
+      line-height: 1.7;
+      color: #333;
+    }
+
+    /* ==== THÔNG TIN ==== */
+    .personal-info {
+      list-style: none;
+      padding-left: 0;
+      line-height: 1.8;
+    }
+    .personal-info li {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .personal-info i {
+      color: #ff758c;
+      margin-right: 8px;
+    }
+
+    /* ==== KỸ NĂNG ==== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .skill-tag {
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 8px rgba(255, 130, 100, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-tag::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 50%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+    }
+    .skill-tag:hover::after {
+      left: 120%;
+    }
+
+    /* ==== DỰ ÁN ==== */
+    .projects {
+      margin-top: 40px;
+    }
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .project-gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(255, 140, 120, 0.3);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .project-gallery img:hover {
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: 0 8px 25px rgba(255, 100, 80, 0.5);
+    }
+
+    /* ==== NÚT ==== */
+    .btn {
+      display: inline-block;
+      margin-top: 35px;
+      background: linear-gradient(90deg, #ff758c, #ff7eb3);
+      color: white;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.4s;
+      box-shadow: 0 4px 12px rgba(255, 100, 100, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-right: 15px;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80px;
+      width: 50px;
+      height: 100%;
+      background: rgba(255,255,255,0.5);
+      transform: skewX(-25deg);
+      transition: left 0.8s ease;
+    }
+    .btn:hover::before {
+      left: 120%;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(255, 100, 100, 0.35);
+    }
+
+    /* ==== LIÊN HỆ ==== */
+    .contact {
+      margin-top: 40px;
+    }
+    .contact h2 {
+      color: #ff758c;
+      border-left: 5px solid #ff758c;
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+    .contact p {
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+    .contact i {
+      color: #ff758c;
+      margin-right: 8px;
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 900px) {
+      .portfolio-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .left-panel {
+        padding: 50px 20px;
+      }
+      .right-panel {
+        padding: 40px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-wrapper">
+    <!-- CỘT TRÁI -->
+    <div class="left-panel">
+      <img src="../hinhanh/hoa.jpg" alt="Lữ Huyền Hòa">
+      <h1>Lữ Huyền Hòa</h1>
+    
+      <div class="socials">
+        <a href="https://facebook.com/hoanguyen2006"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://github.com"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://instagram.com"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!-- CỘT PHẢI -->
+    <div class="right-panel">
+      <h2 class="section-title">Giới thiệu</h2>
+      <p>Mình là sinh viên ngành CNTT, đam mê thiết kế giao diện và tạo trải nghiệm người dùng tinh tế.  
+      Mình mong muốn phát triển sự nghiệp trong lĩnh vực Frontend với phong cách thiết kế sáng tạo và cảm xúc.</p>
+
+      <h2 class="section-title">Thông tin cá nhân</h2>
+      <ul class="personal-info">
+        <li><i class="fa-solid fa-user"></i><strong>Họ và tên:</strong> Lữ Huyền Hòa</li>
+        <li><i class="fa-solid fa-location-dot"></i><strong>Quê quán:</strong> Trà Vinh</li>
+        <li><i class="fa-solid fa-heart"></i><strong>Sở thích:</strong> Chơi game, nghe nhạc, ngủ</li>
+      </ul>
+
+      <h2 class="section-title">Kỹ năng</h2>
+      <div class="skills">
+        <div class="skill-tag">HTML</div>
+        <div class="skill-tag">CSS</div>
+        <div class="skill-tag">JavaScript</div>
+        <div class="skill-tag">UI/UX</div>
+        <div class="skill-tag">Responsive</div>
+      </div>
+
+      <div class="projects">
+        <h2 class="section-title">Dự án nổi bật</h2>
+        <div class="project-gallery">
+          <img src="../hinhanh/hoa1.jpg" alt="Project 1">
+          <img src="../hinhanh/hoa2.jpg" alt="Project 2">
+          <img src="../hinhanh/hoa3.jpg" alt="Project 3">
+        </div>
+      </div>
+
+      <div class="contact">
+        <h2>Liên hệ</h2>
+        <p><i class="fa-solid fa-envelope"></i> 24050008@student.bdu.edu.vn</p>
+        <p><i class="fa-solid fa-phone"></i> 0987 546 879</p>
+      </div>
+
+      <!-- Nút chức năng -->
+      <a href="#" class="btn" onclick="alert('CV hiện đang được cập nhật!')">
+        <i class="fa-solid fa-download"></i> Tải CV
+      </a>
+      <a href="../index.html" class="btn">
+        <i class="fa-solid fa-arrow-left"></i> Trang nhóm
+      </a>
+    </div>
+  </div>
+</body>
+</html>

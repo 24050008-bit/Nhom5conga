@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Trịnh Văn Giang</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ==== RESET ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #fff 40%, #ffe5e5 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ==== HERO SECTION ==== */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 10%;
+      background: linear-gradient(135deg, #e63946, #ff5f5f);
+      color: #fff;
+      border-bottom-left-radius: 60px;
+      border-bottom-right-radius: 60px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      animation: fadeSlide 1s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+      padding-right: 40px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .hero-img {
+      flex: 0 0 300px;
+      width: 300px;
+      height: 400px;
+      border-radius: 25px;
+      object-fit: cover;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ==== INFO SECTION ==== */
+    .info-section {
+      max-width: 1100px;
+      margin: 80px auto 40px;
+      padding: 40px;
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .info-section h2 {
+      color: #e63946;
+      margin-bottom: 15px;
+      border-left: 6px solid #e63946;
+      padding-left: 10px;
+      font-size: 1.5rem;
+    }
+
+    .info-section p {
+      text-align: justify;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    /* ==== SKILLS ==== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .skills span {
+      background: #ffe5e5;
+      color: #e63946;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .skills span:hover {
+      background: #e63946;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* ==== PROJECTS ==== */
+    .projects {
+      margin-top: 50px;
+    }
+
+    .projects h2 {
+      text-align: center;
+      color: #e63946;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: #fff5f5;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project-card .caption {
+      padding: 15px;
+      text-align: center;
+      color: #e63946;
+      font-weight: 600;
+    }
+
+    /* ==== CONTACT ==== */
+    .contact {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .contact p {
+      margin: 8px 0;
+      font-size: 1.05rem;
+    }
+
+    .contact i {
+      color: #e63946;
+      margin-right: 8px;
+    }
+
+    .social-links {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-links a {
+      color: #e63946;
+      font-size: 1.7rem;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #a4161a;
+      transform: scale(1.2);
+    }
+
+    /* ==== BUTTONS ==== */
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+    }
+
+    .btn-red {
+      background: linear-gradient(90deg, #e63946, #ff7070);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: #a4161a;
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #e63946;
+      border: 2px solid #e63946;
+    }
+
+    .btn-white:hover {
+      background: #ffe5e5;
+      transform: translateY(-2px);
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      .hero-content {
+        padding-right: 0;
+      }
+      .hero-img {
+        margin-top: 25px;
+        width: 80%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==== HERO SECTION ==== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Trịnh Văn Giang</h1>
+      <p>Mình là sinh viên ngành Công nghệ Thông tin, yêu thích việc định hướng phong cách thiết kế, bố cục và trải nghiệm người dùng trong các sản phẩm web. Mục tiêu của mình là tạo ra những sản phẩm trực quan, hiện đại và mang dấu ấn cá nhân riêng, thể hiện sự sáng tạo và tinh tế trong từng chi tiết.</p>
+
+      <!-- ✅ LIÊN KẾT QUAY LẠI TRANG CHÍNH -->
+      <a href="../index.html" class="btn btn-white">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại nhóm
+      </a>
+
+      <a href="../cv/TrinhVanGiang_CV.pdf" class="btn btn-red" download>
+        <i class="fa-solid fa-file-arrow-down"></i> Tải CV
+      </a>
+    </div>
+
+    <img src="../hinhanh/giang.jpg" alt="Trịnh Văn Giang" class="hero-img">
+  </section>
+
+  <!-- ==== INFO SECTION ==== -->
+  <section class="info-section">
+    <h2>Kỹ năng chuyên môn</h2>
+    <div class="skills">
+      <span>UI/UX Design</span>
+      <span>HTML & CSS nâng cao</span>
+      <span>Quản lý nhóm</span>
+      <span>Tối ưu cấu trúc Website</span>
+      <span>Thiết kế trải nghiệm người dùng</span>
+    </div>
+
+    <h2>Dự án tiêu biểu</h2>
+    <div class="projects">
+      <div class="project-grid">
+        <div class="project-card">
+          <img src="../hinhanh/giang1.jpg" alt="Dự án 1">
+          <div class="caption">Thiết kế giao diện Task Manager</div>
+        </div>
+        <div class="project-card">
+          <img src="../hinhanh/giang2.jpg" alt="Dự án 2">
+          <div class="caption">Website Nhóm 5 Con Gà</div>
+        </div>
+        <div class="project-card">
+          <img src="../hinhanh/giang3.jpg" alt="Dự án 3">
+          <div class="caption">Tối ưu hiệu suất giao diện</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h2>Liên hệ</h2>
+      <p><i class="fa-solid fa-envelope"></i> giangtv@example.com</p>
+      <p><i class="fa-solid fa-phone"></i> 0987 654 321</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/van.giang.10840?locale=vi_VN" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

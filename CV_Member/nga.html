@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Nguyễn Thị Ngọc Nga</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ==== TỔNG THỂ ==== */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #1e1e2f, #151520 80%);
+      color: #f4f4f4;
+      overflow-x: hidden;
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==== KHỐI HEADER ==== */
+    .profile-card {
+      position: relative;
+      background: linear-gradient(135deg, #2a2a40, #222232);
+      border-radius: 25px;
+      padding: 40px 30px;
+      box-shadow: 0 0 25px rgba(138,43,226,0.4);
+      width: 90%;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg, #7b2cbf, #4cc9f0, #7209b7, #3a0ca3, #7b2cbf);
+      animation: spin 8s linear infinite;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .profile-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #4cc9f0;
+      margin-bottom: 15px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.4);
+    }
+
+    .profile-name {
+      font-size: 2rem;
+      color: #fdfdfd;
+      margin-bottom: 5px;
+    }
+
+    .profile-role {
+      color: #b8b8ff;
+      font-weight: 500;
+    }
+
+    /* ==== THÔNG TIN & KỸ NĂNG ==== */
+    .info-box {
+      background: #1f1f33;
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      box-shadow: 0 0 20px rgba(138,43,226,0.3);
+      animation: floatIn 1.2s ease-out;
+    }
+
+    @keyframes floatIn {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .info-box h2 {
+      color: #89f8ff;
+      border-left: 5px solid #7b2cbf;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    .info-box p {
+      line-height: 1.7;
+      margin-bottom: 15px;
+      color: #e6e6e6;
+    }
+
+    .info-list {
+      margin-bottom: 20px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .info-list li {
+      margin: 5px 0;
+      color: #d9d9ff;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills li {
+      background: #2a2a45;
+      border-left: 4px solid #4cc9f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #dfe6ff;
+      transition: 0.3s;
+    }
+
+    .skills li:hover {
+      background: #3a0ca3;
+      transform: translateX(5px);
+    }
+
+    /* ==== MẠNG XÃ HỘI ==== */
+    .social-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      font-size: 1.8rem;
+      color: #4cc9f0;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #b5179e;
+      transform: scale(1.2);
+    }
+
+    /* ==== NÚT ==== */
+    .btn-group {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #7209b7, #4361ee);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #3a0ca3, #4cc9f0);
+    }
+
+    /* ==== DỰ ÁN ==== */
+    .projects {
+      width: 90%;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .projects h2 {
+      color: #89f8ff;
+      margin-bottom: 25px;
+    }
+
+    .project-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .project-item {
+      position: relative;
+      width: 280px;
+      height: 200px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      transform: perspective(600px) rotateY(0);
+      transition: transform 0.6s ease, box-shadow 0.3s ease;
+    }
+
+    .project-item:hover {
+      transform: perspective(600px) rotateY(10deg) scale(1.05);
+      box-shadow: 0 0 25px rgba(75,0,130,0.6);
+    }
+
+    .project-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 10px;
+      background: rgba(75,0,130,0.8);
+      color: white;
+      font-size: 1rem;
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .project-item:hover .project-caption {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .project-gallery {
+        flex-direction: column;
+        align-items: center;
+      }
+      .profile-card, .info-box {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- ===== HỒ SƠ ===== -->
+    <div class="profile-card">
+      <div class="profile-content">
+        <img src="../hinhanh/ngocnga.jpg" alt="Nguyễn Thị Ngọc Nga" class="profile-img">
+        <h1 class="profile-name">Nguyễn Thị Ngọc Nga</h1>
+       
+      </div>
+    </div>
+
+    <!-- ===== GIỚI THIỆU & KỸ NĂNG ===== -->
+    <div class="info-box">
+      <h2>Giới thiệu</h2>
+      <ul class="info-list">
+        <li><strong>Tuổi:</strong> 20</li>
+        <li><strong>Quê quán:</strong> Dầu Tiếng</li>
+        <li><strong>Sở thích:</strong> Thiết kế giao diện, vẽ minh hoạ, nghe nhạc và khám phá công nghệ mới</li>
+      </ul>
+
+      <p>Mình là <strong>Ngọc Nga</strong>, sinh viên ngành <strong>Công nghệ Thông tin</strong> với niềm đam mê mãnh liệt dành cho thiết kế giao diện và trải nghiệm người dùng.  
+      Mình luôn yêu thích việc biến những ý tưởng thành các sản phẩm web mang tính thẩm mỹ cao, thân thiện và dễ sử dụng.  
+      Mục tiêu của mình là trở thành một <strong>Frontend Developer</strong> sáng tạo, không ngừng học hỏi và trau dồi kỹ năng để mang đến những sản phẩm web không chỉ đẹp mắt mà còn tạo được cảm xúc tích cực cho người dùng.</p>
+
+      <h2>Kỹ năng</h2>
+      <ul class="skills">
+        <li>HTML / CSS</li>
+        <li>JavaScript</li>
+        <li>MySQL</li>
+        <li>C++</li>
+      </ul>
+
+      <h2>Liên hệ</h2>
+      <p><i class="fa-solid fa-envelope"></i> nga@example.com</p>
+      <p><i class="fa-solid fa-phone"></i> 0901 234 567</p>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/Ntnn.31205" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+
+      <div class="btn-group">
+        <a href="../assets/NguyenThiNgocNga_CV.pdf" class="btn" download><i class="fa-solid fa-file-arrow-down"></i> Tải CV</a>
+        <a href="../index.html" class="btn"><i class="fa-solid fa-arrow-left"></i> Quay lại nhóm</a>
+      </div>
+    </div>
+
+    <!-- ===== DỰ ÁN ===== -->
+    <div class="projects">
+      <h2>Dự án nổi bật</h2>
+      <div class="project-gallery">
+        <div class="project-item">
+          <img src="../hinhanh/nga1.jpg" alt="Dự án quản lý công việc">
+          <div class="project-caption">Dự án Quản lý công việc</div>
+        </div>
+        <div class="project-item">
+          <img src="../hinhanh/nga2.jpg" alt="Dự án API hệ thống">
+          <div class="project-caption">API Hệ thống nội bộ</div>
+        </div>
+        <div class="project-item">
+          <img src="../hinhanh/nga3.jpg" alt="Dự án CSDL MySQL">
+          <div class="project-caption">Thiết kế CSDL MySQL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

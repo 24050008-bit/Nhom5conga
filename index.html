@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Our Team - Nhóm 5 Con Gà</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {  
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: rgba(25, 40, 55, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 50px 40px;
+      width: 380px;
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.2);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #00fff2;
+      font-size: 1.8rem;
+      text-shadow: 0 0 8px #00fff2;
+      margin-bottom: 25px;
+    }
+
+    .member {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .member.active {
+      display: flex;
+    }
+
+    .member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #00fff2;
+      box-shadow: 0 0 20px #00fff2;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .member h3 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+
+    .member p {
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, #ff5f6d, #ffc371);
+      border: none;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(255, 90, 90, 0.4);
+      transition: 0.3s;
+    }
+
+    .btn-main:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 100, 100, 0.7);
+    }
+
+    .nav-buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-btn {
+      background: #00fff2;
+      color: #002b28;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.4);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Meet Our Team</h2>
+
+    <!-- Thành viên 1 -->
+    <div class="member active">
+      <img src="hinhanh/hoa.jpg" alt="Lữ Huyền Hòa">
+      <h3>Lữ Huyền Hòa</h3>
+      
+      <button class="btn-main" onclick="window.location.href='CV_Member/hoa.html'">About Me</button>
+    </div>
+
+    <!-- Thành viên 2 -->
+    <div class="member">
+      <img src="hinhanh/thangS.jpg" alt="Lê Anh Thắng">
+      <h3>Lê Anh Thắng</h3>
+      
+      <button class="btn-main" onclick="window.location.href='CV_Member/thang.html'">About Me</button>
+    </div>
+
+    <!-- Thành viên 3 -->
+    <div class="member">
+      <img src="hinhanh/nhon.jpg" alt="Huỳnh Hữu Nhơn">
+      <h3>Huỳnh Hữu Nhơn</h3>
+    
+      <button class="btn-main" onclick="window.location.href='CV_Member/nhon.html'">About Me</button>
+    </div>
+
+    <!-- ✅ Thành viên 4: Ngọc Nga -->
+    <div class="member">
+      <img src="hinhanh/ngocnga.jpg" alt="Nguyễn Thị Ngọc Nga">
+      <h3>Nguyễn Thị Ngọc Nga</h3>
+     
+      <button class="btn-main" onclick="window.location.href='CV_Member/nga.html'">About Me</button>
+    </div>
+
+    <!-- Thành viên 5 -->
+    <div class="member">
+      <img src="hinhanh/giang.jpg" alt="Trịnh Văn Giang">
+      <h3>Trịnh Văn Giang</h3>
+    
+      <button class="btn-main" onclick="window.location.href='CV_Member/giang.html'">About Me</button>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="prevMember()">← Back</button>
+      <button class="nav-btn" onclick="nextMember()">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const members = document.querySelectorAll('.member');
+    let current = 0;
+
+    function showMember(index) {
+      members.forEach(m => m.classList.remove('active'));
+      members[index].classList.add('active');
+    }
+
+    function nextMember() {
+      current = (current + 1) % members.length;
+      showMember(current);
+    }
+
+    function prevMember() {
+      current = (current - 1 + members.length) % members.length;
+      showMember(current);
+    }
+  </script>
+</body>
+</html>
